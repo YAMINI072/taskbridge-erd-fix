@@ -1,0 +1,29 @@
+erDiagram
+    USERS ||--o{ TASKS : "assigned to"
+    PROJECTS ||--o{ TASKS : contains
+
+    USERS {
+        bigint id PK
+        text name
+        text email UK
+        timestamptz created_at
+    }
+
+    PROJECTS {
+        bigint id PK
+        text name
+        text description
+        timestamptz created_at
+    }
+
+    TASKS {
+        bigint id PK
+        text title
+        text description
+        text status
+        text priority
+        date due_date
+        bigint user_id FK
+        bigint project_id FK
+        timestamptz created_at
+    }
